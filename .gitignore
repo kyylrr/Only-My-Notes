@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.env.*
+
+# Obsidian window layout (changes every time the app opens)
+**/.obsidian/workspace*.json
+
+# Local vector database
+chroma*/
