@@ -1,0 +1,17 @@
+from read_vault import read_vault, VAULT
+
+def chunk_notes(notes, chunk_size=500):
+    chunks = []
+    for note in notes:
+        for piece in note["text"].split("\n\n"):
+            piece = piece.strip()
+            if piece:
+                chunks.append({"name": note["name"], "text": piece})
+    return chunks
+
+if __name__ == "__main__":
+    for chunk in chunk_notes(read_vault(VAULT)):
+       print(chunk["name"], "->", chunk["text"][:40])
+
+
+    
