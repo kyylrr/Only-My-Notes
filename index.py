@@ -1,10 +1,7 @@
-import chromadb
 from read_vault import read_vault, VAULT
 from chunk import chunk_notes
-from search import embed
+from search import embed, collection
 
-client = chromadb.PersistentClient(path="chroma_db")
-collection = client.get_or_create_collection("notes", metadata={"hnsw:space": "cosine"})
 
 if __name__ == "__main__":
     chunks = chunk_notes(read_vault(VAULT))
