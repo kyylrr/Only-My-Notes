@@ -8,7 +8,6 @@ __pycache__/
 .env.*
 
 # Obsidian window layout (changes every time the app opens)
-**/.obsidian/workspace*.json
-
+.obsidian/
 # Local vector database
 chroma*/
