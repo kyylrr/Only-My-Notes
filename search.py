@@ -1,6 +1,7 @@
 import math
 import ollama
 from read_vault import read_vault, VAULT
+from chunk import chunk_notes
 
 def similarity(a,b):
     dot = sum(x * y for x, y in zip(a, b))
@@ -21,7 +22,7 @@ def search(question, notes):
     return results
 
 if __name__ == "__main__":
-    notes = read_vault(VAULT)
-    for score, name in search("How much will it cost?", notes):
-        print(round(score, 3), name["name"])
+    notes = chunk_notes(read_vault(VAULT))
+    for score, name in search("Why do AI models make things up?", notes):
+        print(round(score, 3), name["name"], "->", name["text"][:40])
 

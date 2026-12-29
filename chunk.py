@@ -1,9 +1,10 @@
 from read_vault import read_vault, VAULT
+import re
 
 def chunk_notes(notes, chunk_size=500):
     chunks = []
     for note in notes:
-        for piece in note["text"].split("\n\n"):
+        for piece in re.split(r"\n\s*\n", note["text"]):
             piece = piece.strip()
             if piece:
                 chunks.append({"name": note["name"], "text": piece})
