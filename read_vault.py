@@ -1,4 +1,5 @@
 from pathlib import Path
+import frontmatter
 
 VAULT = Path("demo-vault")
 
@@ -6,16 +7,17 @@ def read_vault(folder):
     notes = []
 
     for path in folder.rglob("*.md"): 
-        note = {
-            "name": path.stem, # make a substring of the path name without the .md extension
-
-            "text": path.read_text(encoding="utf-8")
-        }
-        notes.append(note)
+        post = frontmatter.loads(path.read_text(encoding="utf-8"))
+        notes.append({
+            "name": path.stem,
+            "text": post.content,
+            "date": str(post.get("date", ""))
+        })
+        
     return notes
 
 if __name__ == "__main__":
     for note in read_vault(VAULT):
-        print(note["name"], "->", note["text"][:40])
+        print(note["date"], note["name"], "->", note["text"][:40])
 
         
