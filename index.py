@@ -10,6 +10,6 @@ if __name__ == "__main__":
             ids=[chunk["name"] + f"_{i}"],
             embeddings= [embed(chunk["text"])],
             documents=[chunk["text"]],
-            metadatas=[{"name": chunk["name"]}],
+            metadatas=[{"name": chunk["name"], "date": chunk["date"]}],
         )
-    print(collection.count(), "chunks saved")
+    print(collection.get()["metadatas"])

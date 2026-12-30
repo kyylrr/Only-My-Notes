@@ -7,7 +7,11 @@ def chunk_notes(notes, chunk_size=500):
         for piece in re.split(r"\n\s*\n", note["text"]):
             piece = piece.strip()
             if piece:
-                chunks.append({"name": note["name"], "text": piece})
+                chunks.append({
+                    "name": note["name"],
+                    "text": piece,
+                    "date": note["date"],
+                    })
     return chunks
 
 if __name__ == "__main__":
