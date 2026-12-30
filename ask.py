@@ -18,8 +18,12 @@ def ask(question):
         messages=[{"role": "user", "content": prompt}],
         think = True,
     )
-    return reply.message.content
-
+    answer = reply.message.content
+    names = {note["name"] for score, note in results}
+    cited = [name for name in names if f"[{name}]" in answer]
+    if cited: 
+        answer += "\n\nSources: " + ",".join(sorted(cited))
+    return answer
 if __name__ == "__main__":
     print("Ask your notes a question. Type 'quit' to stop.")
     while True:
