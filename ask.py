@@ -21,5 +21,11 @@ def ask(question):
     return reply.message.content
 
 if __name__ == "__main__":
-    print(ask("Why do AI models make things up?"))
-    print(ask("What is the capital of France?"))
+    print("Ask your notes a question. Type 'quit' to stop.")
+    while True:
+        question = input("\n> ").strip()
+        if question.lower() == "quit":
+            break
+        if not question:
+            continue
+        print(ask(question))
