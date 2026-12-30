@@ -1,28 +1,29 @@
-import math
+import chromadb
 import ollama
-from read_vault import read_vault, VAULT
-from chunk import chunk_notes
 
-def similarity(a,b):
-    dot = sum(x * y for x, y in zip(a, b))
-    length_a = math.sqrt(sum(aval**2 for aval in a))
-    length_b = math.sqrt(sum(bval**2 for bval in b))
-    return (dot/(length_a *length_b))
+client = chromadb.PersistentClient(path="chroma_db")
+collection = client.get_or_create_collection("notes", metadata={"hnsw:space": "cosine"})
+
+
 
 def embed(text):
     return ollama.embed(model="nomic-embed-text", input=text).embeddings[0]
 
-def search(question, notes): 
-    question_vector = embed(question)
+def search(question, k=3):
+    found = collection.query(
+        query_embeddings = [embed(question)],
+        n_results = k,
+    )
     results = []
-    for note in notes:
-        score = similarity(question_vector, embed(note["text"]))
-        results.append((score, note))
-    results.sort(key=lambda x: x[0], reverse=True)
+    for text, meta, distance in zip(
+        found["documents"][0],
+        found["metadatas"][0],
+        found["distances"][0],
+    ):
+        score = 1-distance
+        results.append((score, {"name": meta["name"], "text": text}))
     return results
 
 if __name__ == "__main__":
-    notes = chunk_notes(read_vault(VAULT))
-    for score, name in search("Why do AI models make things up?", notes):
-        print(round(score, 3), name["name"], "->", name["text"][:40])
-
+    for score, chunk in search("Why do AI models make things up?"):
+        print(round(score, 3), chunk["name"], "->", chunk["text"][:40])
