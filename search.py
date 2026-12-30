@@ -27,7 +27,7 @@ def search(question, k=3, start=None, end=None):
         found["distances"][0],
     ):
         score = 1-distance
-        results.append((score, {"name": meta["name"], "text": text}))
+        results.append((score, {"name": meta["name"], "text": text, "date": meta["date"]}))
     return results
 
 if __name__ == "__main__":
