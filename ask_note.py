@@ -1,6 +1,7 @@
 from ask import ask
 from read_vault import VAULT
 
+
 ASK_NOTE = VAULT / "Ask.md"
 
 def answer_note():
