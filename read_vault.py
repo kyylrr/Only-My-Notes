@@ -7,6 +7,8 @@ def read_vault(folder):
     notes = []
 
     for path in folder.rglob("*.md"): 
+        if path.name == "Ask.md":
+            continue
         post = frontmatter.loads(path.read_text(encoding="utf-8"))
         notes.append({
             "name": path.stem,
