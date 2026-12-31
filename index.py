@@ -13,4 +13,11 @@ if __name__ == "__main__":
             documents=[chunk["text"]],
             metadatas=[{"name": chunk["name"], "date": chunk["date"], "day": day}]
         )
+    current_ids = set([chunk["name"] + f"_{i}" for i, chunk in enumerate(chunks)])
+    saved_ids = set(collection.get()["ids"])
+    stale_ids = saved_ids - current_ids
+
+    if stale_ids:
+        collection.delete(ids=list(stale_ids))
+    print("Removed", len(stale_ids), "old chunks")    
     print(collection.get()["metadatas"])
