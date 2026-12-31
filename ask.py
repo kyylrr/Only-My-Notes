@@ -1,18 +1,14 @@
 import ollama
 from search import search
 from datetime import date
-from dates import last_month
+from dates import find_range
 
 
 def ask(question):
-    start, end = None, None
-    if "last month" in question.lower():
-        start, end = last_month(date.today())
+    start, end = find_range(question, date.today())
     results = search(question, start=start, end=end)
     if not results:
         return "Your notes don't cover this."
-
-
 
     context = ""
     for score, note in results:
@@ -33,7 +29,7 @@ def ask(question):
     names = {note["name"] for score, note in results}
     cited = [name for name in names if f"[{name}]" in answer]
     if cited: 
-        answer += "\n\nSources: " + ",".join(sorted(cited))
+        answer += "\n\nSources: " + ", ".join(sorted(cited))
     return answer
 if __name__ == "__main__":
     print("Ask your notes a question. Type 'quit' to stop.")
