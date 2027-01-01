@@ -1,4 +1,4 @@
-# Second Brain
+# Only My Notes
 
 Ask a question and get an answer that comes only from your own notes, with a link to the note it used.
 
@@ -38,8 +38,8 @@ The smaller model was about 13 times faster, but refused 4 questions the notes d
 You need [Python 3.12](https://www.python.org/downloads/) and [Ollama](https://ollama.com/download). Commands are for Windows PowerShell.
 
 ```powershell
-git clone https://github.com/kyylrr/second-brain.git
-cd second-brain
+git clone https://github.com/kyylrr/Only-My-Notes.git
+cd Only-My-Notes
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
