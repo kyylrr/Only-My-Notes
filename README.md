@@ -4,7 +4,7 @@ Ask a question and get an answer that comes only from your own notes, with a lin
 
 Most AI tools answer from everything they know, which is often beyond what your class has covered. This one keeps you accountable for your own notes: if you didn't write it down, it says "Your notes don't cover this." It runs entirely on your own laptop.
 
-SCREENSHOT GOES HERE
+<img width="459" height="136" alt="image" src="https://github.com/user-attachments/assets/0493ca5b-1fc6-40ac-8e9e-b277f81a8fe8" />
 
 ## How it works
 
