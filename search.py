@@ -31,5 +31,5 @@ def search(question, k=3, start=None, end=None):
     return results
 
 if __name__ == "__main__":
-    for score, chunk in search("pricing", start=20261201, end=20261231):
+    for score, chunk in search("plants", start=20261101, end=20261130):
         print(round(score, 3), chunk["name"])

@@ -4,7 +4,13 @@ Ask a question and get an answer that comes only from your own notes, with a lin
 
 Most AI tools answer from everything they know, which is often beyond what your class has covered. This one keeps you accountable for your own notes: if you didn't write it down, it says "Your notes don't cover this." It runs entirely on your own laptop.
 
-<img width="459" height="136" alt="image" src="https://github.com/user-attachments/assets/0493ca5b-1fc6-40ac-8e9e-b277f81a8fe8" />
+```
+Question: Why do leaves look green?
+
+Answer: Leaves look green because chlorophyll absorbs red and blue light and reflects green [[photosynthesis]]
+
+Sources: photosynthesis
+```
 
 ## How it works
 
@@ -21,10 +27,11 @@ Most AI tools answer from everything they know, which is often beyond what your 
 I tested it with a 20-question quiz (`evaluate.py`). An answer passes if it cites the right note, or refuses when the notes don't cover the question.
 
 | Model       | Score | 20 questions | Per question |
-| qwen3:4b    | 20/20 | 14 min 58 s  | about 45 s   |
-| llama3.2:3b | 6/20  | 43 s         | about 2 s    |
+| ----------- | ----- | ------------ | ------------ |
+| qwen3:4b    | 20/20 | 6 min 13 s   | about 19 s   |
+| llama3.2:3b | 8/20  | 28 s         | about 1 s    |
 
-The smaller model was about 20 times faster, but refused 9 questions the notes do answer. I kept qwen3:4b because trusting the answers matters more than speed.
+The smaller model was about 13 times faster, but refused 4 questions the notes do answer, left the citation off 7 answers, and once answered from outside the notes. I kept qwen3:4b because trusting the answers matters more than speed.
 
 ## How to run it
 
@@ -42,12 +49,14 @@ python index.py
 python ask.py
 ```
 
+The notes in `demo-vault` are made-up class notes, so you can try it right away. Swap in your own `.md` files, each with a `date` at the top, and run `python index.py` again.
+
 To use it in Obsidian, open `demo-vault` as a vault, create a note called `Ask`, run `python ask_note.py`, and type a question ending in `?`.
 
 ## Limitations
 
-- Only tested with five short notes.
+- Only tested with six short notes.
 - After editing a note, you have to run `python index.py` again by hand.
 - Only understands "this month", "last month" and "in" plus a month name.
-- Answers take about 45 seconds on my laptop (RTX 4050, 6 GB).
+- Answers take about 20 seconds on my laptop (RTX 4050, 6 GB).
 - The quiz checks which note was cited, not every fact in the answer.
